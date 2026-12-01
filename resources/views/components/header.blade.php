@@ -69,8 +69,8 @@
 
         </div>
     </div>
-                <a href="{{ route('testimonial') }}" class="nav-link group px-4 py-2 rounded-lg font-medium text-gray-700 relative transition-all duration-300 hover:text-red-600">
-                    <span class="relative z-10">Testimonial</span>
+                <a href="{{ route('portfolio') }}" class="nav-link group px-4 py-2 rounded-lg font-medium text-gray-700 relative transition-all duration-300 hover:text-red-600">
+                    <span class="relative z-10">Project</span>
                     <span class="absolute inset-0 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300 origin-left"></span>
                 </a>
                 <a href="{{ route('contact') }}" class="nav-link group px-4 py-2 rounded-lg font-medium text-gray-700 relative transition-all duration-300 hover:text-red-600">
@@ -112,11 +112,14 @@
                         </a>
                     </div>
                 </details>
-                <a href="{{ route('testimonial') }}" class="nav-link block px-4 py-3 rounded-lg font-medium text-gray-700 hover:text-red-600 transition">
-                    Testimonial
+                <a href="{{ route('portfolio') }}" class="nav-link block px-4 py-3 rounded-lg font-medium text-gray-700 hover:text-red-600 transition">
+                    Project
                 </a>
                 <a href="{{ route('contact') }}" class="nav-link block px-4 py-3 rounded-lg font-medium text-gray-700 hover:text-red-600 transition">
                     Kontak
+                </a>
+                <a href="{{ route('portfolio') }}" class="nav-link block px-4 py-3 rounded-2xl font-medium text-gray-700 hover:text-red-600 transition bg-yellow-50 border-l-4 border-green-400">
+                    Portofolio
                 </a>
             </div>
         </nav>

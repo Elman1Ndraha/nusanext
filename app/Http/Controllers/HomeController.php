@@ -25,12 +25,26 @@ class HomeController extends Controller
     }
 
     /**
-     * Display the portfolio page
-     * 🎨 Route: GET /portfolio -> Halaman portfolio dengan project showcase
+     * Display the portfolio project gallery
+     * 🎨 Route: GET /portfolio -> Daftar project
      */
     public function portfolio(): View
     {
-        return view('pages.portfolio');
+        return view('pages.portofolio.index');
+    }
+
+    /**
+     * Display a portfolio detail page from resources/views/pages/portofolio
+     */
+    public function portfolioDetail(string $slug): View
+    {
+        $viewName = 'pages.portofolio.' . $slug;
+
+        if (!view()->exists($viewName)) {
+            abort(404, 'Portfolio not found.');
+        }
+
+        return view($viewName);
     }
 
     /**

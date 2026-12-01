@@ -12,6 +12,9 @@ use App\Http\Controllers\CourseController; // Import CourseController
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/portfolio', [HomeController::class, 'portfolio'])->name('portfolio');
+Route::get('/portofolio', [HomeController::class, 'portfolio'])->name('portofolio');
+Route::get('/portfolio/{slug}', [HomeController::class, 'portfolioDetail'])->name('portfolio.detail');
+Route::get('/portofolio/{slug}', [HomeController::class, 'portfolioDetail'])->name('portofolio.detail');
 Route::get('/program/index', [CourseController::class, 'index'])->name('index');
 Route::get('/program/bootcamp', [BootcampController::class, 'index'])->name('bootcamp');
 Route::get('/testimonial', [HomeController::class, 'testimonial'])->name('testimonial');

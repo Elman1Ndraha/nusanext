@@ -120,7 +120,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 @php
                     $teamMembers = [
-                        ['name' => 'Gelisama Ndraha', 'call' => 'Elman', 'role' => 'Founder & CEO', 'bio' => 'Memimpin arah strategis dan visi pertumbuhan NusaNext.', 'image' => 'images/team/gelisama.jpg'],
+                        ['name' => 'Gelisama Ndraha', 'call' => 'Elman', 'role' => 'Founder', 'bio' => 'Memimpin arah strategis dan visi pertumbuhan NusaNext.', 'image' => 'images/team/gelisama.jpg'],
                         ['name' => 'Dewi Lestari', 'call' => 'Dewi', 'role' => 'Product Lead', 'bio' => 'Bertanggung jawab mengarahkan pengalaman produk dan inovasi layanan.', 'image' => 'images/team/dewi.jpg'],
                         ['name' => 'Arief Rahman', 'call' => 'Arief', 'role' => 'Project Manager', 'bio' => 'Menjaga koordinasi tim dan memastikan setiap proyek berjalan lancer.', 'image' => 'images/team/arief.jpg'],
                         ['name' => 'Sinta Amelia', 'call' => 'Sinta', 'role' => 'UI/UX Designer', 'bio' => 'Merancang pengalaman visual yang menarik dan user-friendly.', 'image' => 'images/team/sinta.jpg'],

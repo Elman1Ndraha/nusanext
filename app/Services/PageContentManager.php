@@ -153,39 +153,51 @@ class PageContentManager
     }
 
     public static function get(string $page, string $key, string $default = ''): string
-{
-    $content = PageContent::where('page', $page)
-        ->where('key', $key)
-        ->value('value');
+    {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('page_contents')) {
+            return $default ?: self::getDefault($page, $key);
+        }
 
-    if ($content !== null) {
-        return (string) $content;
-    }
+        $content = PageContent::where('page', $page)
+            ->where('key', $key)
+            ->value('value');
 
-    return $default ?: self::getDefault($page, $key);
+        if ($content !== null) {
+            return (string) $content;
+        }
+
+        return $default ?: self::getDefault($page, $key);
     }
 
     public static function all(string $page): array
     {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('page_contents')) {
+            return [];
+        }
+
         return PageContent::where('page', $page)
-        ->pluck('value', 'key')
-        ->toArray();
+            ->pluck('value', 'key')
+            ->toArray();
     }
 
     public static function savePage(string $page, array $values): void
     {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('page_contents')) {
+            return;
+        }
+
         foreach ($values as $key => $value) {
             PageContent::updateOrCreate(
-             [
-                'page' => $page,
-                'key' => $key,
-             ],
-             [
-                'value' => $value,
-                'type' => 'text',
-            ]
-        );
-    }
+                [
+                    'page' => $page,
+                    'key' => $key,
+                ],
+                [
+                    'value' => $value,
+                    'type' => 'text',
+                ]
+            );
+        }
     }
 
     protected static function getDefault(string $page, string $key): string
