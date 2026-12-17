@@ -1,6 +1,7 @@
 @extends('components.layout')
 
 @section('title', 'Testimonial - NusaNext')
+@section('meta_description', 'Baca pengalaman dan testimoni klien Nusanext tentang layanan website, sistem informasi, dan solusi digital.')
 
 @section('content')
 <!-- ============================================================

@@ -1,269 +1,275 @@
 @extends('components.layout')
 
-@section('title', 'Home - NusaNext')
+@section('title', 'Nusanext — Digital Agency & Product Studio')
+@section('meta_description', 'Nusanext membantu bisnis berkembang melalui jasa pembuatan website, aplikasi web, sistem informasi, produk digital, dan tutorial gratis. Konsultasi proyek langsung via WhatsApp.')
 
 @section('content')
-<!-- ============================================================
-     🏠 HOME PAGE - HERO SECTION
-     Halaman utama dengan hero section, deskripsi, dan call-to-action
-     ============================================================ -->
-<section id="home" class="relative overflow-hidden py-20 md:py-28 text-black bg-white">
-    <!-- Animated hero gradient background -->
-    <div class="absolute inset-0 -z-10 hero-animated-gradient"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+@php
+    $number = preg_replace('/\D+/', '', \App\Services\PageContentManager::get('home', 'whatsapp_number', '+62895321348641'));
+    $heroTitle = \App\Services\PageContentManager::get('home', 'hero_title', 'Selamat Datang di Nusanext');
+    $heroDescription = \App\Services\PageContentManager::get('home', 'hero_description', 'Kami adalah tim profesional yang berdedikasi untuk menghadirkan solusi digital terbaik. Dengan pengalaman bertahun-tahun, kami siap membawa bisnis Anda ke level selanjutnya.');
+    $heroCardTitle = \App\Services\PageContentManager::get('home', 'hero_card_title', 'Inovasi Digital');
+    $heroCardDescription = \App\Services\PageContentManager::get('home', 'hero_card_description', 'Transformasi bisnis Anda dengan teknologi modern, solusi digital kreatif, dan pengembangan sistem yang profesional.');
+    $consultMessage = 'Halo Nusanext, saya tertarik dengan layanan digital Anda.';
+    $services = \App\Services\ShowcaseCatalog::items('service')->take(3);
+    $websites = \App\Services\ShowcaseCatalog::items('website')->take(3);
+    $products = \App\Services\ShowcaseCatalog::items('product')->take(3);
+    $tutorials = \App\Services\ShowcaseCatalog::items('tutorial')->take(3);
+    $testimonials = \App\Services\ShowcaseCatalog::items('testimonial')->take(3);
+    $projects = [
+        ['slug' => 'porto-1', 'title' => 'Dashboard Management', 'category' => 'Web Application'],
+        ['slug' => 'porto-2', 'title' => 'Online Store', 'category' => 'E-Commerce'],
+        ['slug' => 'porto-3', 'title' => 'Startup Landing Page', 'category' => 'Landing Page'],
+    ];
+@endphp
 
-        <!-- GRID -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-
-            <!-- LEFT CONTENT -->
-            <div class="scroll-fade">
-
-                <!-- TITLE: Judul utama yang menarik perhatian -->
-                <h1 class="font-display font-bold text-red-800 text-4xl sm:text-5xl md:text-6xl leading-tight mb-6">
-                    {{ \App\Services\PageContentManager::get('home', 'hero_title') }}
-                </h1>
-
-                <!-- DESCRIPTION: Sub-judul dengan penjelasan singkat -->
-                <p class="text-gray-600 text-lg leading-relaxed mb-8 max-w-2xl">
-                    {{ \App\Services\PageContentManager::get('home', 'hero_description') }}
-                </p>
-
-                <!-- BUTTON GROUP: Tombol CTA (Call To Action) -->
-                <div class="flex flex-col sm:flex-row gap-4">
-
-                    <!-- WHATSAPP BUTTON: Direct contact via WhatsApp -->
-                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', \App\Services\PageContentManager::get('home', 'whatsapp_number')) }}"
-                       target="_blank"
-                       class="inline-flex items-center justify-center gap-3 bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-xl shadow-md hover:shadow-xl transition duration-300 hover:-translate-y-1">
-
-                        <!-- WHATSAPP ICON -->
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             viewBox="0 0 32 32"
-                             class="w-5 h-5 fill-current">
-                            <path d="M16 .4C7.2.4.4 7.2.4 16c0 2.8.7 5.4 2 7.7L0 32l8.5-2.3c2.2 1.2 4.7 1.9 7.5 1.9 8.8 0 15.6-6.8 15.6-15.6S24.8.4 16 .4zm0 28.5c-2.4 0-4.6-.6-6.6-1.7l-.5-.3-5 1.3 1.3-4.9-.3-.5c-1.2-2-1.8-4.3-1.8-6.8 0-7.2 5.8-13 13-13s13 5.8 13 13-5.8 13-13 13zm7.1-9.7c-.4-.2-2.3-1.1-2.7-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.3 1.4-.2.2-.5.3-.9.1-.4-.2-1.8-.7-3.4-2.2-1.2-1.1-2-2.5-2.2-2.9-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7 0-.2-.9-2.1-1.2-2.9-.3-.7-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.3.4-1.4 1.3-1.4 3.1 0 1.8 1.4 3.5 1.6 3.8.2.2 2.7 4.1 6.5 5.8.9.4 1.6.6 2.2.8.9.3 1.7.3 2.3.2.7-.1 2.3-.9 2.6-1.7.3-.8.3-1.5.2-1.7-.1-.2-.4-.3-.8-.5z"/>
-                        </svg>
-
-                        <span>
-                            {{ \App\Services\PageContentManager::get('home', 'whatsapp_label') }}
-                        </span>
-                    </a>
-
-                    <!-- LEARN MORE BUTTON: Scroll ke halaman about -->
-                    <a href="{{ route('about') }}"
-                       class="inline-flex items-center justify-center border-2 border-red-800 text-red-800 hover:bg-red-800 hover:text-white font-semibold py-3 px-6 rounded-xl transition duration-300 hover:-translate-y-1">
-
-                        {{ \App\Services\PageContentManager::get('home', 'learn_more_label') }}
-
-                    </a>
-
-                </div>
-            </div>
-
-            <!-- RIGHT CONTENT -->
-            <div class="scroll-fade hidden md:flex justify-center">
-
-                <div class="relative w-full max-w-md">
-
-                    <!-- BLUR BACKGROUND -->
-                    <div class="absolute inset-0 bg-red-200 rounded-3xl blur-3xl opacity-40"></div>
-
-                    <!-- CARD -->
-                    <div class="relative bg-white/70 backdrop-blur-lg border border-gray-200 rounded-3xl p-10 shadow-2xl text-center">
-
-                        <!-- ICON -->
-                        <div class="text-7xl mb-6 animate-bounce">
-                            🚀
-                        </div>
-
-                        <!-- TITLE -->
-                        <h3 class="text-3xl font-bold text-red-800 mb-4">
-                            {{ \App\Services\PageContentManager::get('home', 'hero_card_title') }}
-                        </h3>
-
-                        <!-- DESCRIPTION -->
-                        <p class="text-gray-600 leading-relaxed">
-                            {{ \App\Services\PageContentManager::get('home', 'hero_card_description') }}
-                        </p>
-
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<section class="py-20 bg-gray-50">
-    <div class="text-center mb-16">
-            <h2 class="font-display font-bold text-4xl md:text-5xl text-red-800 mb-4"> {{\App\Services\PageContentManager::get('home', 'pricing_heading')}}</h2>
-            <p class="text-gray-600 max-w-xl mx-auto">{{ \App\Services\PageContentManager::get('home', 'pricing_description') }}</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 max-w-10xl mx-auto px-6 sm:px-12 lg:px-16 py-10">
-            
-            <div class="bg-white rounded-2xl shadow-sm border border-green-200 p-8 flex flex-col justify-between transition-all duration-300 hover:shadow-xl">
-                <div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-2">Paket Basic</h3>
-                    <p class="text-sm text-gray-500 mb-6">Cocok untuk landing page atau promosi personal.</p>
-                    <div class="flex items-baseline mb-6">
-                        <span class="text-3xl font-extrabold text-gray-900">500rb - 1.5Jt</span>
-                        <span class="text-gray-500 ml-1">/sekali bayar</span>
-                    </div>
-                    <ul class="space-y-4 border-t border-gray-100 pt-6">
-                        <li class="flex items-center text-sm text-gray-600">
-                            <span class="text-green-500 mr-2">✓</span> 1 Halaman (Landing Page)
-                        </li>
-                        <li class="flex items-center text-sm text-gray-600">
-                            <span class="text-green-500 mr-2">✓</span> Gratis Domain .com (1 Thn)
-                        </li>
-                        <li class="flex items-center text-sm text-gray-600">
-                            <span class="text-green-500 mr-2">✓</span> Desain Responsif (HP/Laptop)
-                        </li>
-                    </ul>
-                </div>
-                <button class="mt-8 w-full bg-gray-900 hover:bg-gray-800 text-white font-semibold py-3 px-4 rounded-xl transition duration-200">
-                    Pilih Paket
-                </button>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-md border-2 border-indigo-500 p-8 flex flex-col justify-between relative transition-all duration-300 hover:shadow-xl scale-105">
-                <span class="absolute -top-4 left-1/2 -translate-x-1/2 bg-indigo-600 text-white px-4 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
-                    Terpopuler
-                </span>
-                <div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-2">Paket Bisnis</h3>
-                    <p class="text-sm text-gray-500 mb-6">Pilihan terbaik untuk UMKM dan Perusahaan.</p>
-                    <div class="flex items-baseline mb-6">
-                        <span class="text-3xl font-extrabold text-indigo-600">2 - 3.5Jt</span>
-                        <span class="text-gray-500 ml-1">/sekali bayar</span>
-                    </div>
-                    <ul class="space-y-4 border-t border-gray-100 pt-6">
-                        <li class="flex items-center text-sm text-gray-600">
-                            <span class="text-indigo-500 mr-2">✓</span> Hingga 5 Halaman
-                        </li>
-                        <li class="flex items-center text-sm text-gray-600">
-                            <span class="text-indigo-500 mr-2">✓</span> Integrasi WhatsApp Chat
-                        </li>
-                        <li class="flex items-center text-sm text-gray-600">
-                            <span class="text-indigo-500 mr-2">✓</span> SEO Basic Setup
-                        </li>
-                    </ul>
-                </div>
-                <button class="mt-8 w-full bg-indigo-600 border-indigo-700 text-white hover:bg-indigo-700  font-semibold py-3 px-4 rounded-xl transition duration-200">
-                    Pilih Paket
-                </button>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-green-200 p-8 flex flex-col justify-between transition-all duration-300 hover:shadow-xl">
-                <div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-2">Paket Custom</h3>
-                    <p class="text-sm text-gray-500 mb-6">Solusi khusus untuk sistem web kompleks.</p>
-                    <div class="flex items-baseline mb-6">
-                        <span class="text-3xl font-extrabold text-gray-900">Custom</span>
-                    </div>
-                    <ul class="space-y-4 border-t border-gray-100 pt-6">
-                        <li class="flex items-center text-sm text-gray-600">
-                            <span class="text-green-500 mr-2">✓</span> Jumlah Halaman Unlimited
-                        </li>
-                        <li class="flex items-center text-sm text-gray-600">
-                            <span class="text-green-500 mr-2">✓</span> Fitur E-commerce / Sistem Informasi
-                        </li>
-                        <li class="flex items-center text-sm text-gray-600">
-                            <span class="text-green-500 mr-2">✓</span> Support & Maintenance Premium
-                        </li>
-                    </ul>
-                </div>
-                <a href="{{ route('contact') }}" 
-            class="mt-8 block w-full text-center bg-green-900 hover:bg-green-800 text-white font-semibold py-3 px-4 rounded-xl transition duration-200">
-                Hubungi Kami
-                 </a>
-            </div>
-
-        </div>
-</section>
-
-
-
-
-
-<!-- FEATURES SECTION -->
-<section class="py-20 bg-gray-300">
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- SECTION TITLE -->
-        <div class="text-center mb-16">
-
-            <h2 class="font-display font-bold text-4xl md:text-5xl text-red-800 mb-4">
-                Mengapa Memilih Kami?
-            </h2>
-
-            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
-                Kami menghadirkan solusi digital yang cepat, modern,
-                dan terpercaya untuk membantu bisnis Anda berkembang.
+<section id="beranda" class="relative overflow-hidden border-b border-slate-100 bg-tech-grid">
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-white via-white/85 to-transparent"></div>
+    <div class="nx-container relative grid min-h-[650px] items-center gap-12 py-16 md:grid-cols-[1.05fr_.95fr] md:py-24">
+        <div class="relative z-10 max-w-2xl">
+            <span class="nx-kicker">Digital agency & product studio</span>
+            <h1 class="mt-6 max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-[-.065em] text-[#A80000] sm:text-5xl lg:text-[54px]">
+                {{ $heroTitle }}
+            </h1>
+            <p class="mt-7 max-w-xl text-lg leading-8 text-slate-600">
+                {{ $heroDescription }}
             </p>
-
+            <div class="mt-9 flex flex-wrap gap-3">
+                <a href="https://wa.me/{{ $number }}?text={{ rawurlencode($consultMessage) }}" data-whatsapp-number="{{ $number }}" data-whatsapp-message="{{ $consultMessage }}" target="_blank" rel="noopener noreferrer" class="nx-button nx-button-green">
+                    <svg class="h-5 w-5" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 .4C7.2.4.4 7.2.4 16c0 2.8.7 5.4 2 7.7L0 32l8.5-2.3c2.2 1.2 4.7 1.9 7.5 1.9 8.8 0 15.6-6.8 15.6-15.6S24.8.4 16 .4zm0 28.5c-2.4 0-4.6-.6-6.6-1.7l-.5-.3-5 1.3 1.3-4.9-.3-.5c-1.2-2-1.8-4.3-1.8-6.8 0-7.2 5.8-13 13-13s13 5.8 13 13-5.8 13-13 13z"/></svg>
+                    WhatsApp Kami
+                </a>
+                <a href="#layanan" class="nx-button nx-button-outline">Pelajari Selengkapnya <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs font-semibold uppercase tracking-[.13em] text-slate-500">
+                <span><span class="mr-2 text-[#00b259]">●</span>Website & sistem</span>
+                <span><span class="mr-2 text-[#00b259]">●</span>Produk digital</span>
+                <span><span class="mr-2 text-[#00b259]">●</span>Tutorial gratis</span>
+            </div>
         </div>
 
-        <!-- FEATURE GRID -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-            <!-- FEATURE 1 -->
-            <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm hover:shadow-2xl transition duration-300 hover:-translate-y-2 scroll-fade">
-
-                <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
-                    <span class="text-3xl">⚡</span>
-                </div>
-
-                <h3 class="font-bold text-red-800 text-2xl mb-4">
-                    {{ \App\Services\PageContentManager::get('home', 'feature_1_title') }}
-                </h3>
-
-                <p class="text-gray-600 leading-relaxed">
-                    {{ \App\Services\PageContentManager::get('home', 'feature_1_description') }}
-                </p>
-
-            </div>
-
-            <!-- FEATURE 2 -->
-            <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm hover:shadow-2xl transition duration-300 hover:-translate-y-2 scroll-fade">
-
-                <div class="w-16 h-16 bg-teal-100 rounded-2xl flex items-center justify-center mb-6">
-                    <span class="text-3xl">🎯</span>
-                </div>
-
-                <h3 class="font-bold text-red-800 text-2xl mb-4">
-                    {{ \App\Services\PageContentManager::get('home', 'feature_2_title') }}
-                </h3>
-
-                <p class="text-gray-600 leading-relaxed">
-                    {{ \App\Services\PageContentManager::get('home', 'feature_2_description') }}
-                </p>
-
-            </div>
-
-            <!-- FEATURE 3 -->
-            <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm hover:shadow-2xl transition duration-300 hover:-translate-y-2 scroll-fade">
-
-                <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mb-6">
-                    <span class="text-3xl">🤝</span>
-                </div>
-
-                <h3 class="font-bold text-red-800 text-2xl mb-4">
-                    {{ \App\Services\PageContentManager::get('home', 'feature_3_title') }}
-                </h3>
-
-                <p class="text-gray-600 leading-relaxed">
-                    {{ \App\Services\PageContentManager::get('home', 'feature_3_description') }}
-                </p>
-
-            </div>
-
-        </div>
-
+        @include('components.ai-glass-card', ['title' => $heroCardTitle, 'description' => $heroCardDescription])
     </div>
 </section>
 
+<section id="layanan" class="nx-section nx-section-soft">
+    <div class="nx-container">
+        <div class="nx-section-heading">
+            <span class="nx-kicker">Apa yang kami kerjakan</span>
+            <h2>Layanan Unggulan</h2>
+            <p>Dari ide pertama hingga sistem siap digunakan, kami menghadirkan solusi digital profesional yang siap membawa bisnis Anda berkembang.</p>
+        </div>
+        <div class="grid gap-4 md:grid-cols-3">
+            @foreach($services as $index => $service)
+                @php
+                    $serviceMessage = implode("\n", [
+                        'Halo Nusanext, saya tertarik dengan layanan ' . $service['title'] . '.',
+                        'Kategori: ' . $service['category'],
+                        'Estimasi harga: ' . $service['price'],
+                        'Catatan/pertanyaan: ',
+                    ]);
+                @endphp
+                <article class="nx-card nx-card-hover flex h-full flex-col p-6 sm:p-7">
+                    <div class="flex items-start justify-between">
+                        <span class="flex h-12 w-12 items-center justify-center rounded-2xl {{ $index === 1 ? 'bg-[#e9f8f0] text-[#008943]' : 'bg-[#fff1f1] text-[#a80000]' }}">
+                            @if($index === 0)
+                                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5.5A1.5 1.5 0 014.5 4h15A1.5 1.5 0 0121 5.5v13a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18.5v-13zM3 8h18M7 6h.01M10 6h.01"/></svg>
+                            @elseif($index === 1)
+                                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19V5m0 14h16M8 16v-4m4 4V8m4 8v-6m4 6V5"/></svg>
+                            @else
+                                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8m-8 5h8m-8 5h5m-8 4h14a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                            @endif
+                        </span>
+                        <span class="text-xs font-bold tracking-widest text-slate-300">0{{ $index + 1 }}</span>
+                    </div>
+                    <p class="mt-6 text-[.68rem] font-extrabold uppercase tracking-[.14em] text-[#a80000]">{{ $service['category'] }}</p>
+                    <h3 class="mt-2 text-xl font-bold tracking-[-.035em] text-slate-900">{{ $service['title'] }}</h3>
+                    <p class="mt-3 flex-1 text-sm leading-6 text-slate-600">{{ $service['description'] }}</p>
+                    <a href="https://wa.me/{{ $number }}?text={{ rawurlencode($serviceMessage) }}" data-whatsapp-number="{{ $number }}" data-whatsapp-message="{{ $serviceMessage }}" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#00a653] hover:text-[#008943]">Pesan via WhatsApp <span aria-hidden="true">↗</span></a>
+                </article>
+            @endforeach
+        </div>
+        <div class="mt-7 text-center"><a href="{{ route('services') }}" class="nx-button nx-button-outline">Jelajahi semua layanan <span aria-hidden="true">→</span></a></div>
+    </div>
+</section>
 
+<section class="nx-section">
+    <div class="nx-container">
+        <div class="flex flex-wrap items-end justify-between gap-5">
+            <div class="nx-section-heading mb-8">
+                <span class="nx-kicker">Mulai dari yang siap</span>
+                <h2>Website yang siap tumbuh bersama bisnis.</h2>
+                <p>Pilih titik awal yang tepat, lalu sesuaikan dengan kebutuhan Anda.</p>
+            </div>
+            <a href="{{ route('catalog') }}" class="mb-9 text-sm font-bold text-[#a80000] hover:underline">Lihat katalog lengkap <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3">
+            @foreach($websites as $website)
+                @php
+                    $websiteMessage = implode("\n", [
+                        'Halo Nusanext, saya tertarik dengan katalog website ' . $website['title'] . '.',
+                        'Kategori: ' . $website['category'],
+                        'Estimasi harga: ' . $website['price'],
+                        'Catatan/pertanyaan: ',
+                    ]);
+                @endphp
+                <article class="nx-card nx-card-hover overflow-hidden p-3">
+                    <div class="nx-preview">
+                        <div class="nx-preview-window">
+                            <div class="nx-preview-toolbar"><span></span><span></span><span></span><i class="ml-auto h-1.5 w-12 rounded bg-slate-100"></i></div>
+                            <div class="nx-preview-content">
+                                <div class="space-y-2"><div class="h-2 w-1/2 rounded bg-[#a80000]"></div><div class="h-2 w-4/5 rounded bg-slate-200"></div><div class="nx-preview-block is-accent"></div></div>
+                                <div class="space-y-2"><div class="nx-preview-block"></div><div class="nx-preview-block"></div><div class="h-7 rounded-lg bg-[#e8f7ef]"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <p class="text-[.68rem] font-extrabold uppercase tracking-[.14em] text-[#a80000]">{{ $website['category'] }}</p>
+                        <h3 class="mt-2 text-lg font-bold tracking-[-.03em] text-slate-900">{{ $website['title'] }}</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600">{{ $website['description'] }}</p>
+                        <div class="mt-4 flex items-center justify-between gap-3">
+                            <span class="text-sm font-bold text-slate-900">{{ $website['price'] }}</span>
+                            <a href="https://wa.me/{{ $number }}?text={{ rawurlencode($websiteMessage) }}" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-[#00a653]">Tanya paket ↗</a>
+                        </div>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<section class="nx-section bg-[#990000] text-white">
+    <div class="nx-container grid items-center gap-10 md:grid-cols-[.8fr_1.2fr]">
+        <div>
+            <span class="nx-kicker !text-[#ffd0d0]">Paket website</span>
+            <h2 class="mt-4 text-4xl font-extrabold tracking-[-.06em] sm:text-5xl">Satu langkah lebih dekat ke online.</h2>
+            <p class="mt-5 max-w-md leading-7 text-white/75">Pilih paket awal. Kami bantu sesuaikan ruang lingkup dan fitur sebelum proyek dimulai.</p>
+            <a href="{{ route('contact') }}" class="nx-button mt-7 bg-white text-[#990000] hover:bg-[#fff3f3]">Diskusikan kebutuhan <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-3">
+            @foreach([
+                ['name' => 'Paket Basic', 'price' => '250rb – 700rb', 'note' => 'Landing page & promosi personal'],
+                ['name' => 'Paket Bisnis', 'price' => '750rb – 1.5Jt', 'note' => 'Pilihan untuk UMKM & perusahaan'],
+                ['name' => 'Paket Custom', 'price' => 'Sesuai kebutuhan', 'note' => 'Sistem web dan alur kerja khusus'],
+            ] as $package)
+                <article class="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur">
+                    <span class="text-xs font-bold uppercase tracking-wider text-white/65">{{ $package['name'] }}</span>
+                    <p class="mt-5 text-2xl font-extrabold tracking-[-.05em]">{{ $package['price'] }}</p>
+                    <p class="mt-3 min-h-12 text-sm leading-5 text-white/70">{{ $package['note'] }}</p>
+                    <a href="{{ route('catalog') }}" class="mt-5 inline-flex text-sm font-bold text-white hover:underline">Lihat detail →</a>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<section class="nx-section nx-section-soft">
+    <div class="nx-container">
+        <div class="nx-section-heading">
+            <span class="nx-kicker">Belajar tanpa biaya</span>
+            <h2>Pengetahuan digital, dibuat mudah diikuti.</h2>
+            <p>Panduan praktis berbasis teks untuk membantu Anda membangun dan merawat produk digital.</p>
+        </div>
+        <div class="grid gap-4 md:grid-cols-3">
+            @foreach($tutorials as $tutorial)
+                <a href="{{ route('content.read', ['type' => 'tutorial', 'slug' => $tutorial['slug']]) }}" class="nx-card nx-card-hover block p-6">
+                    <span class="inline-flex rounded-full bg-[#fff1f1] px-3 py-1 text-xs font-bold text-[#a80000]">{{ $tutorial['category'] }}</span>
+                    <h3 class="mt-4 text-lg font-bold leading-snug tracking-[-.03em] text-slate-900">{{ $tutorial['title'] }}</h3>
+                    <p class="mt-3 text-sm leading-6 text-slate-600">{{ $tutorial['description'] }}</p>
+                    <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#a80000]">Baca panduan <span aria-hidden="true">→</span></span>
+                </a>
+            @endforeach
+        </div>
+        <div class="mt-7"><a href="{{ route('tutorials') }}" class="text-sm font-bold text-[#a80000] hover:underline">Lihat semua tutorial →</a></div>
+    </div>
+</section>
+
+<section class="nx-section">
+    <div class="nx-container">
+        <div class="nx-section-heading">
+            <span class="nx-kicker">Produk digital</span>
+            <h2>Mulai lebih cepat dengan perangkat siap pakai.</h2>
+        </div>
+        <div class="grid gap-4 md:grid-cols-3">
+            @foreach($products as $product)
+                @php
+                    $productMessage = implode("\n", [
+                        'Halo Nusanext, saya tertarik dengan produk digital ' . $product['title'] . '.',
+                        'Kategori: ' . $product['category'],
+                        'Estimasi harga: ' . $product['price'],
+                        'Catatan/pertanyaan: ',
+                    ]);
+                @endphp
+                <article class="nx-card nx-card-hover p-6">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e9f8f0] text-[#008943]"><svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A1.5 1.5 0 015.5 4h13A1.5 1.5 0 0120 5.5v13a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 18.5v-13zM8 8h8m-8 4h8m-8 4h4"/></svg></span>
+                    <p class="mt-5 text-[.68rem] font-extrabold uppercase tracking-[.14em] text-[#a80000]">{{ $product['category'] }}</p>
+                    <h3 class="mt-2 text-lg font-bold text-slate-900">{{ $product['title'] }}</h3>
+                    <p class="mt-3 text-sm leading-6 text-slate-600">{{ $product['description'] }}</p>
+                    <div class="mt-5 flex items-center justify-between gap-3">
+                        <span class="font-bold text-slate-900">{{ $product['price'] }}</span>
+                        <a href="https://wa.me/{{ $number }}?text={{ rawurlencode($productMessage) }}" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-[#00a653]">Pesan ↗</a>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+        <a href="{{ route('products') }}" class="mt-7 inline-flex text-sm font-bold text-[#a80000] hover:underline">Jelajahi semua produk →</a>
+    </div>
+</section>
+
+<section class="nx-section nx-section-soft">
+    <div class="nx-container">
+        <div class="flex flex-wrap items-end justify-between gap-5">
+            <div class="nx-section-heading mb-8">
+                <span class="nx-kicker">Pilihan karya</span>
+                <h2>Digital experiences, built with purpose.</h2>
+            </div>
+            <a href="{{ route('portfolio') }}" class="mb-9 text-sm font-bold text-[#a80000] hover:underline">Lihat portofolio <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="grid gap-4 md:grid-cols-3">
+            @foreach($projects as $project)
+                <a href="{{ route('portofolio.detail', ['slug' => $project['slug']]) }}" class="nx-project-teaser nx-card-hover group block overflow-hidden rounded-2xl border border-[#e5e8eb] bg-white p-3">
+                    <div class="nx-project-art flex h-48 items-end overflow-hidden rounded-xl p-5">
+                        <div class="w-full rounded-t-xl border border-white/70 bg-white/90 p-3 shadow-xl backdrop-blur">
+                            <div class="flex gap-1.5"><span class="h-2 w-2 rounded-full bg-[#a80000]"></span><span class="h-2 w-2 rounded-full bg-slate-200"></span><span class="h-2 w-2 rounded-full bg-slate-200"></span></div>
+                            <div class="mt-4 grid grid-cols-[1.3fr_.7fr] gap-2"><div class="h-12 rounded-lg bg-[#fff1f1]"></div><div class="space-y-2"><div class="h-4 rounded bg-slate-100"></div><div class="h-4 rounded bg-[#e9f8f0]"></div></div></div>
+                        </div>
+                    </div>
+                    <div class="flex items-end justify-between gap-3 px-3 pb-3 pt-5">
+                        <div><p class="text-[.68rem] font-extrabold uppercase tracking-[.14em] text-[#a80000]">{{ $project['category'] }}</p><h3 class="mt-1.5 font-bold text-slate-900">{{ $project['title'] }}</h3></div>
+                        <span class="text-xl text-slate-300 transition group-hover:translate-x-1 group-hover:text-[#a80000]">↗</span>
+                    </div>
+                </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<section class="nx-section">
+    <div class="nx-container">
+        <div class="mx-auto max-w-3xl text-center">
+            <span class="nx-kicker">Kepercayaan dibangun bersama</span>
+            <h2 class="mt-4 text-4xl font-extrabold tracking-[-.06em] text-slate-900">Cerita dari para mitra kami.</h2>
+        </div>
+        <div class="mt-9 grid gap-4 md:grid-cols-3">
+            @forelse($testimonials as $testimonial)
+                <blockquote class="nx-card p-6">
+                    <p class="text-base leading-7 text-slate-700">“{{ $testimonial['description'] }}”</p>
+                    <footer class="mt-5 border-t border-slate-100 pt-4 text-sm font-bold text-slate-900">{{ $testimonial['price'] }}<span class="mt-1 block text-xs font-medium text-slate-500">{{ $testimonial['category'] }}</span></footer>
+                </blockquote>
+            @empty
+                <div class="nx-empty md:col-span-3">Testimoni klien akan ditampilkan di sini setelah mendapat persetujuan publikasi.</div>
+            @endforelse
+        </div>
+    </div>
+</section>
+
+<section class="nx-bottom-cta">
+    <div class="nx-container flex flex-col items-start justify-between gap-7 py-12 md:flex-row md:items-center md:py-16">
+        <div>
+            <span class="text-xs font-extrabold uppercase tracking-[.16em] text-white/70">Punya ide yang ingin diwujudkan?</span>
+            <h2 class="mt-3 max-w-2xl text-3xl font-extrabold tracking-[-.05em] text-white sm:text-4xl">Mari bangun solusi digital yang tepat untuk Anda.</h2>
+        </div>
+        <a href="{{ route('contact') }}" class="nx-button shrink-0 bg-white text-[#990000] hover:bg-[#fff3f3]">Mulai konsultasi <span aria-hidden="true">↗</span></a>
+    </div>
+</section>
 @endsection

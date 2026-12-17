@@ -27,15 +27,22 @@
         </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <div class="bg-white p-6 rounded-lg shadow-md">
-            <h2 class="text-xl font-semibold mb-2">Total Users</h2>
-            <p class="text-2xl font-bold text-blue-600">{{ $data['total_users'] }}</p>
+            <h2 class="text-sm font-semibold text-slate-500">Total Konten Katalog</h2>
+            <p class="mt-2 text-3xl font-bold text-blue-600">{{ $data['showcase_items'] }}</p>
         </div>
-
         <div class="bg-white p-6 rounded-lg shadow-md">
-            <h2 class="text-xl font-semibold mb-2">Admin Users</h2>
-            <p class="text-2xl font-bold text-green-600">{{ $data['admin_users'] }}</p>
+            <h2 class="text-sm font-semibold text-slate-500">Pesan Konsultasi</h2>
+            <p class="mt-2 text-3xl font-bold text-green-600">{{ $data['consultations'] }}</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-sm font-semibold text-slate-500">Pesan Baru</h2>
+            <p class="mt-2 text-3xl font-bold text-red-600">{{ $data['unread_consultations'] }}</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-sm font-semibold text-slate-500">Admin</h2>
+            <p class="mt-2 text-3xl font-bold text-slate-800">{{ $data['admin_users'] }}</p>
         </div>
     </div>
 
@@ -52,6 +59,22 @@
         <a href="{{ route('home') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
             Kembali ke Halaman Utama
         </a>
+        <a href="{{ route('admin.consultations.index') }}" class="rounded bg-green-600 px-4 py-2 font-bold text-white hover:bg-green-700">
+            Pesan / Konsultasi Masuk
+        </a>
     </div>
+
+    <section class="mt-10">
+        <h2 class="mb-4 text-xl font-bold text-slate-900">Kelola Konten</h2>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            @foreach($contentTypes as $type => $label)
+                <a href="{{ route('admin.showcase.index', $type) }}" class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                    <span class="font-semibold text-slate-900">{{ $label }}</span>
+                    <span class="mt-2 block text-sm text-slate-500">Kelola konten →</span>
+                </a>
+            @endforeach
+        </div>
+        <p class="mt-5 text-sm text-slate-600">Nomor WhatsApp checkout dan informasi kontak dapat diperbarui melalui <a href="{{ route('admin.pages.index') }}" class="font-semibold text-red-700 hover:underline">Kelola Konten Halaman</a>.</p>
+    </section>
 </div>
 @endsection

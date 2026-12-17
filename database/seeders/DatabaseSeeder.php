@@ -24,5 +24,6 @@ class DatabaseSeeder extends Seeder
 
         // Jalankan seeder untuk admin user
         $this->call(AdminUserSeeder::class);
+        $this->call(ShowcaseItemSeeder::class);
     }
 }

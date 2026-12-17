@@ -1,113 +1,104 @@
 @extends('components.layout')
 
-@section('title', 'Project Portfolio | NusaNext')
+@section('title', 'Portofolio Proyek | Nusanext')
+@section('meta_description', 'Jelajahi portofolio website, e-commerce, sistem informasi, dan aplikasi web yang dirancang Nusanext untuk kebutuhan bisnis.')
+@section('canonical_url', rtrim(config('app.url'), '/') . route('portfolio', [], false))
 
 @section('content')
 @php
+    $number = preg_replace('/\D+/', '', \App\Services\PageContentManager::get('home', 'whatsapp_number', '+62895321348641'));
     $projects = [
-        [
-            'slug' => 'porto-1',
-            'title' => 'Dashboard Management',
-            'category' => 'Web Application',
-            'description' => 'Dashboard bisnis untuk memantau data, transaksi, dan aktivitas.',
-            'gradient' => 'from-indigo-600 to-violet-500',
-            'accent' => 'bg-indigo-500',
-        ],
-        [
-            'slug' => 'porto-2',
-            'title' => 'Online Store',
-            'category' => 'E-Commerce',
-            'description' => 'Toko online modern dengan katalog produk dan keranjang belanja.',
-            'gradient' => 'from-emerald-500 to-teal-500',
-            'accent' => 'bg-emerald-500',
-        ],
-        [
-            'slug' => 'porto-3',
-            'title' => 'Startup Landing Page',
-            'category' => 'Landing Page',
-            'description' => 'Landing page startup yang dirancang untuk memperkenalkan produk.',
-            'gradient' => 'from-orange-500 to-pink-500',
-            'accent' => 'bg-orange-500',
-        ],
-        [
-            'slug' => 'porto-4',
-            'title' => 'Bookly — Booking System',
-            'category' => 'Booking & Appointment',
-            'description' => 'Sistem pemesanan dan appointment untuk mengatur jadwal layanan.',
-            'gradient' => 'from-sky-500 to-blue-700',
-            'accent' => 'bg-sky-500',
-        ],
-        [
-            'slug' => 'porto-5',
-            'title' => 'FinTrack',
-            'category' => 'Finance Dashboard',
-            'description' => 'Dashboard keuangan pribadi untuk memantau saldo dan transaksi.',
-            'gradient' => 'from-slate-800 to-slate-950',
-            'accent' => 'bg-cyan-500',
-        ],
+        ['slug' => 'porto-1', 'title' => 'Dashboard Management', 'category' => 'Sistem Informasi', 'description' => 'Dashboard bisnis untuk memantau data, transaksi, dan aktivitas.', 'accent' => 'red'],
+        ['slug' => 'porto-2', 'title' => 'Online Store', 'category' => 'E-Commerce', 'description' => 'Toko online modern dengan katalog produk dan keranjang belanja.', 'accent' => 'green'],
+        ['slug' => 'porto-3', 'title' => 'Startup Landing Page', 'category' => 'Company Profile', 'description' => 'Landing page startup yang dirancang untuk memperkenalkan produk.', 'accent' => 'slate'],
+        ['slug' => 'porto-4', 'title' => 'Bookly — Booking System', 'category' => 'Web App', 'description' => 'Sistem pemesanan dan appointment untuk mengatur jadwal layanan.', 'accent' => 'blue'],
+        ['slug' => 'porto-5', 'title' => 'FinTrack', 'category' => 'Dashboard Admin', 'description' => 'Dashboard keuangan pribadi untuk memantau saldo dan transaksi.', 'accent' => 'dark'],
     ];
+    $managedProjects = \App\Services\ShowcaseCatalog::items('portfolio');
+    if ($managedProjects->isNotEmpty()) {
+        $projects = array_merge($managedProjects->map(fn ($project) => [
+            'slug' => $project['slug'],
+            'title' => $project['title'],
+            'category' => $project['category'] ?? 'Web App',
+            'description' => $project['description'],
+            'image_url' => $project['image_url'] ?? null,
+            'technologies' => $project['technologies'] ?? [],
+            'demo_url' => $project['demo_url'] ?? null,
+            'features' => $project['features'] ?? [],
+            'accent' => 'red',
+        ])->all(), $projects);
+    }
+    $projectCategories = collect($projects)->pluck('category')->filter()->unique()->values();
 @endphp
 
-<section class="bg-slate-50 px-4 py-16 sm:px-6 lg:px-8"> <div class="mx-auto max-w-7xl">
+<section class="nx-page-intro bg-[#f9fafb]">
+    <div class="nx-container py-14 sm:py-20">
+        <a href="{{ route('home') }}" class="mb-8 inline-flex text-sm font-bold text-[#a80000] hover:underline">← Back to Home</a>
+        <span class="nx-kicker mt-2">Karya pilihan Nusanext</span>
+        <h1 class="mt-5 max-w-4xl text-4xl font-extrabold leading-tight tracking-[-.065em] text-[#990000] sm:text-5xl lg:text-6xl">Portofolio Proyek</h1>
+        <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-600">Hasil karya dan studi kasus dari proyek yang kami rancang untuk memecahkan kebutuhan nyata.</p>
+    </div>
+</section>
 
-        <div class="mx-auto mb-12 max-w-2xl text-center">
-            <span class="inline-flex rounded-full bg-red-50 px-4 py-2 text-sm font-semibold text-red-700">
-                PORTOFOLIO NUSANEXT
-            </span>
-            <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-                Project yang pernah kami buat
-            </h1>
-            <p class="mt-4 text-lg leading-8 text-slate-600">
-                Pilih project untuk melihat langsung tampilan dan interaksi UI-nya.
-            </p>
+<section class="nx-section">
+    <div class="nx-container" data-showcase>
+        <div class="mb-8 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Filter portofolio">
+            <button type="button" class="nx-filter is-active" data-filter-value="all" aria-pressed="true">Semua</button>
+            @foreach($projectCategories as $category)
+                <button type="button" class="nx-filter" data-filter-value="{{ \Illuminate\Support\Str::slug($category) }}" aria-pressed="false">{{ $category }}</button>
+            @endforeach
+            @unless($projectCategories->contains('Custom'))
+                <button type="button" class="nx-filter" data-filter-value="custom" aria-pressed="false">Custom</button>
+            @endunless
         </div>
-
-        <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            @foreach ($projects as $index => $project)
-                <article class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-                    <div class="relative h-52 overflow-hidden bg-gradient-to-br {{ $project['gradient'] }} p-5">
-                        <div class="absolute inset-5 rounded-xl bg-white p-4 shadow-xl transition duration-300 group-hover:scale-[1.02]">
-                            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                                <div class="flex items-center gap-2">
-                                    <span class="h-2.5 w-2.5 rounded-full {{ $project['accent'] }}"></span>
-                                    <span class="h-2 w-16 rounded-full bg-slate-200"></span>
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            @foreach($projects as $project)
+                @php
+                    $accentClass = match($project['accent'] ?? 'red') {
+                        'green' => 'nx-project-preview-green',
+                        'slate' => 'nx-project-preview-slate',
+                        'blue' => 'nx-project-preview-blue',
+                        'dark' => 'nx-project-preview-dark',
+                        default => 'nx-project-preview-red',
+                    };
+                    $projectMessage = "Halo Nusanext, saya ingin diskusi proyek serupa dengan {$project['title']} ({$project['category']}).";
+                @endphp
+                <article data-showcase-card data-category="{{ \Illuminate\Support\Str::slug($project['category']) }}" class="nx-card nx-card-hover flex h-full flex-col overflow-hidden">
+                    <div class="nx-project-preview {{ $accentClass }}">
+                        @if(!empty($project['image_url']))
+                            <img src="{{ $project['image_url'] }}" alt="Screenshot proyek {{ $project['title'] }}" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
+                        @else
+                            <div class="nx-project-window">
+                                <div class="nx-project-window-bar"><span></span><span></span><span></span><i></i></div>
+                                <div class="nx-project-window-body">
+                                    <aside><b></b><span></span><span></span><span></span></aside>
+                                    <div class="nx-project-dashboard">
+                                        <div class="nx-project-metric-row"><i></i><i></i><i></i></div>
+                                        <div class="nx-project-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                                        <div class="nx-project-table"><i></i><i></i><i></i></div>
+                                    </div>
                                 </div>
-                                <span class="h-2 w-8 rounded-full bg-slate-100"></span>
                             </div>
-                            <div class="mt-4 grid grid-cols-3 gap-2">
-                                <div class="col-span-2 rounded-lg bg-slate-50 p-3">
-                                    <span class="block h-2 w-12 rounded-full {{ $project['accent'] }}"></span>
-                                    <span class="mt-2 block h-2 w-20 rounded-full bg-slate-200"></span>
-                                    <span class="mt-2 block h-8 rounded-md bg-slate-100"></span>
-                                </div>
-                                <div class="space-y-2 rounded-lg bg-slate-50 p-2">
-                                    <span class="block h-5 rounded bg-slate-100"></span>
-                                    <span class="block h-5 rounded {{ $project['accent'] }} opacity-20"></span>
-                                    <span class="block h-5 rounded bg-slate-100"></span>
-                                </div>
-                            </div>
-                        </div>
-                        {{-- <span class="absolute bottom-3 right-4 rounded-full bg-black/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
-                            Porto {{ $index + 1 }}
-                        </span> --}}
+                        @endif
+                        <span class="nx-project-category">{{ $project['category'] }}</span>
                     </div>
-
-                    <div class="p-6">
-                        <p class="text-xs font-bold uppercase tracking-wider text-red-600">
-                            {{ $project['category'] }}
-                        </p>
-                        <h2 class="mt-2 text-xl font-bold text-slate-900">
-                            {{ $project['title'] }}
-                        </h2>
-                        <p class="mt-3 min-h-12 text-sm leading-6 text-slate-600">
-                            {{ $project['description'] }}
-                        </p>
-                        <a href="{{ route('portofolio.detail', ['slug' => $project['slug']]) }}"
-                           class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 font-semibold text-white hover:bg-red-700"
-                           aria-label="Live Show {{ $project['title'] }}">
-                            Live Show
-                            <span aria-hidden="true">&rarr;</span>
-                        </a>
+                    <div class="flex flex-1 flex-col p-5 sm:p-6">
+                        <h2 class="text-xl font-bold tracking-[-.035em] text-slate-900">{{ $project['title'] }}</h2>
+                        <p class="mt-2 flex-1 text-sm leading-6 text-slate-600">{{ $project['description'] }}</p>
+                        @if(!empty($project['technologies']))
+                            <div class="mt-4 flex flex-wrap gap-1.5">
+                                @foreach($project['technologies'] as $technology)
+                                    <span class="rounded-md bg-slate-100 px-2 py-1 text-[.68rem] font-semibold text-slate-600">{{ $technology }}</span>
+                                @endforeach
+                            </div>
+                        @endif
+                        <div class="mt-5 grid gap-2 border-t border-slate-100 pt-4">
+                            <a href="{{ !empty($project['demo_url']) ? $project['demo_url'] : route('portofolio.detail', ['slug' => $project['slug']]) }}" @if(!empty($project['demo_url'])) target="_blank" rel="noopener noreferrer" @endif class="nx-button nx-button-red w-full" aria-label="Live Show {{ $project['title'] }}">Live Show · Lihat Demo <span aria-hidden="true">↗</span></a>
+                            @if(!empty($project['features']))
+                                <p class="text-xs leading-5 text-slate-500">{{ implode(' · ', array_slice($project['features'], 0, 3)) }}</p>
+                            @endif
+                            <a href="https://wa.me/{{ $number }}?text={{ rawurlencode($projectMessage) }}" target="_blank" rel="noopener noreferrer" class="text-center text-xs font-bold text-[#a80000] hover:underline">Konsultasi proyek serupa</a>
+                        </div>
                     </div>
                 </article>
             @endforeach

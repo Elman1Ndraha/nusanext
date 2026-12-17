@@ -38,6 +38,18 @@ class HomeController extends Controller
      */
     public function portfolioDetail(string $slug): View
     {
+        $managedProject = \Illuminate\Support\Facades\Schema::hasTable('showcase_items')
+            ? \App\Models\ShowcaseItem::query()
+            ->where('type', 'portfolio')
+            ->where('slug', $slug)
+            ->where('is_published', true)
+            ->first()
+            : null;
+
+        if ($managedProject) {
+            return view('pages.portfolio-detail', ['project' => $managedProject]);
+        }
+
         $viewName = 'pages.portofolio.' . $slug;
 
         if (!view()->exists($viewName)) {

@@ -1,6 +1,7 @@
 @extends('components.layout') {{-- Menggunakan layout yang sama --}}
 
 @section('title', 'Login') {{-- Judul halaman login --}}
+@section('meta_robots', 'noindex, nofollow')
 
 @section('content')
 <div class="container mx-auto px-4 py-8">

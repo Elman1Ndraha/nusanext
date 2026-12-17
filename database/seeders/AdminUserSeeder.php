@@ -11,11 +11,13 @@ class AdminUserSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\User::create([
-            'name' => 'nusaNext', // Nama admin
-            'email' => 'agusraha66@gmail.com', // Email admin, ganti sesuai kebutuhan
-            'password' => \Illuminate\Support\Facades\Hash::make('nusaNext123'), // Password admin, ganti dengan password yang aman
-            'role' => 'admin', // Role admin
-        ]);
+        \App\Models\User::updateOrCreate(
+            ['email' => 'agusraha66@gmail.com'],
+            [
+                'name' => 'nusaNext',
+                'password' => \Illuminate\Support\Facades\Hash::make('nusaNext123'),
+                'role' => 'admin',
+            ]
+        );
     }
 }

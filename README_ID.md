@@ -1,4 +1,4 @@
-# 🚀 NusaNext - Platform Edukasi Digital
+# 🚀 NusaNext - Digital Agency & Digital Product Showcase
 
 > Solusi digital terpercaya untuk bisnis Anda
 
@@ -18,20 +18,20 @@
 
 ## 📖 Tentang Project
 
-**NusaNext** adalah platform edukasi digital yang menyediakan:
-- 📖 **Kursus Online** - Pembelajaran dengan video berkualitas
-- 🎓 **Bootcamp** - Program intensif pengembangan skill
-- 💬 **Testimonial** - Review dari pengguna
-- ✉️ **Hubungi Kami** - Channel komunikasi dengan tim
+**NusaNext** adalah digital agency dan showcase produk digital yang menyediakan:
+- 🌐 **Layanan & Katalog Website** - Solusi web yang dapat dikonsultasikan dan dipesan langsung melalui WhatsApp
+- 🧩 **Produk Digital** - Template, source code, ebook, dan sistem siap pakai
+- 📖 **Tutorial Gratis** - Panduan teks tentang pemrograman dan teknologi
+- ✉️ **Konsultasi** - Formulir kontak yang disimpan di panel admin dan diarahkan ke WhatsApp
 
 ### Status Fitur
-- ✅ Frontend landing page
-- ✅ Navbar sticky header dengan dropdown menu
-- ✅ Footer di semua halaman
-- ⚙️ Admin panel untuk edit konten (dalam development)
-- 🔐 Role-based access control (admin)
-- ⏳ Upload video/file by admin (planned)
-- ⏳ User authentication system (planned)
+- ✅ Halaman publik agency, katalog, tutorial, portofolio, produk, blog, tentang, dan kontak
+- ✅ Checkout item dan konsultasi via WhatsApp; tidak ada login pelanggan atau payment gateway
+- ✅ Admin CMS untuk layanan, katalog, portofolio, artikel, tutorial, produk, testimoni, dan konsultasi masuk
+- 🔐 Panel admin menggunakan role-based access control yang sudah ada
+- ⏳ Kursus video, akun siswa, dan pembayaran online ditunda hingga materi dan kebutuhan tersedia
+
+Lihat [IMPLEMENTATION_SUMMARY.md](IMPLEMENTATION_SUMMARY.md) untuk struktur halaman, format checkout, skema data, dan rencana pengembangan.
 
 ---
 
@@ -423,7 +423,13 @@ php artisan test --coverage
 # Update .env untuk production
 APP_ENV=production
 APP_DEBUG=false
+APP_URL=https://domain-anda.id
+GOOGLE_SITE_VERIFICATION=
 ```
+
+### SEO & Google Search Console
+
+Halaman publik menyediakan meta description, canonical URL, Open Graph/Twitter cards, data terstruktur organisasi, `robots.txt`, dan `/sitemap.xml`. Atur `APP_URL` ke domain HTTPS produksi. Setelah membuat properti situs di Google Search Console, masukkan token verifikasi meta tag ke `GOOGLE_SITE_VERIFICATION`, jalankan `php artisan config:cache`, lalu kirim `https://domain-anda.id/sitemap.xml` di menu Sitemaps dan minta pengindeksan halaman utama. Pengindeksan ditentukan oleh Google dan tidak selalu langsung atau terjamin.
 
 ### Deploy to Server
 ```bash
