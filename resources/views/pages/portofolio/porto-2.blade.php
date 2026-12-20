@@ -5,7 +5,7 @@
         'title' => 'Online Store',
         'category' => 'E-Commerce',
         'description' => 'Toko online modern dengan katalog produk interaktif, pengalaman belanja yang intuitif, dan sistem keranjang belanja.',
-        'image' => 'E-commerc.jpeg',
+        'image' => 'e-commerc.jpeg',
         'features' => ['Product catalog', 'Product detail', 'Shopping cart', 'Responsive shopping'],
     ],
 ])
