@@ -42,12 +42,12 @@ class PortfolioRoutesTest extends TestCase
     {
         $this->get('/portofolio/porto-3')
             ->assertStatus(200)
-            ->assertSeeText('Ubah ide menjadi')
-            ->assertSeeText('Strategi yang terarah')
-            ->assertSeeText('Dari ide ke hasil')
-            ->assertSeeText('Komitmen Nexa')
-            ->assertSeeText('Mari bangun sesuatu yang berarti.')
-            ->assertSeeText('Seluruh hak cipta dilindungi.')
+            ->assertSeeText('Building Digital')
+            ->assertSeeText('Selected Works')
+            ->assertSeeText('What I Can Build For You.')
+            ->assertSeeText('More Than Just a Website.')
+            ->assertSeeText('Have an Idea?')
+            ->assertSeeText('Designed & Developed with Purpose.')
             ->assertSee(route('home'));
     }
 }

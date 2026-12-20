@@ -106,6 +106,10 @@
         <div class="grid gap-5 md:grid-cols-3">
             @foreach($websites as $website)
                 @php
+                    $websiteImageUrl = $website['image_url'] ?? null;
+                    if (is_string($websiteImageUrl) && str_starts_with($websiteImageUrl, '/images/')) {
+                        $websiteImageUrl = asset('images/' . rawurlencode(basename($websiteImageUrl)));
+                    }
                     $websiteMessage = implode("\n", [
                         'Halo Nusanext, saya tertarik dengan katalog website ' . $website['title'] . '.',
                         'Kategori: ' . $website['category'],
@@ -115,13 +119,20 @@
                 @endphp
                 <article class="nx-card nx-card-hover overflow-hidden p-3">
                     <div class="nx-preview">
-                        <div class="nx-preview-window">
-                            <div class="nx-preview-toolbar"><span></span><span></span><span></span><i class="ml-auto h-1.5 w-12 rounded bg-slate-100"></i></div>
-                            <div class="nx-preview-content">
-                                <div class="space-y-2"><div class="h-2 w-1/2 rounded bg-[#a80000]"></div><div class="h-2 w-4/5 rounded bg-slate-200"></div><div class="nx-preview-block is-accent"></div></div>
-                                <div class="space-y-2"><div class="nx-preview-block"></div><div class="nx-preview-block"></div><div class="h-7 rounded-lg bg-[#e8f7ef]"></div></div>
+                        @if(!empty($websiteImageUrl))
+                            <img src="{{ $websiteImageUrl }}"
+                                 alt="Tampilan {{ $website['title'] }}"
+                                 class="absolute inset-0 h-full w-full object-cover object-top"
+                                 loading="lazy">
+                        @else
+                            <div class="nx-preview-window">
+                                <div class="nx-preview-toolbar"><span></span><span></span><span></span><i class="ml-auto h-1.5 w-12 rounded bg-slate-100"></i></div>
+                                <div class="nx-preview-content">
+                                    <div class="space-y-2"><div class="h-2 w-1/2 rounded bg-[#a80000]"></div><div class="h-2 w-4/5 rounded bg-slate-200"></div><div class="nx-preview-block is-accent"></div></div>
+                                    <div class="space-y-2"><div class="nx-preview-block"></div><div class="nx-preview-block"></div><div class="h-7 rounded-lg bg-[#e8f7ef]"></div></div>
+                                </div>
                             </div>
-                        </div>
+                        @endif
                     </div>
                     <div class="p-4 sm:p-5">
                         <p class="text-[.68rem] font-extrabold uppercase tracking-[.14em] text-[#a80000]">{{ $website['category'] }}</p>

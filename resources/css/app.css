@@ -635,7 +635,8 @@ a {
 .nx-preview {
     position: relative;
     display: flex;
-    min-height: 13rem;
+    aspect-ratio: 16 / 9;
+    width: 100%;
     align-items: center;
     justify-content: center;
     overflow: hidden;

@@ -13,9 +13,15 @@
     ]);
 @endphp
 <article data-showcase-card data-category="{{ \Illuminate\Support\Str::slug($category) }}" class="nx-card nx-card-hover flex h-full flex-col overflow-hidden">
-    <div class="nx-preview group relative min-h-[210px]">
-        @if(!empty($item['image_url']))
-            <img src="{{ $item['image_url'] }}" alt="Preview {{ $item['title'] }}" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
+    @php
+        $imageUrl = $item['image_url'] ?? null;
+        if (is_string($imageUrl) && str_starts_with($imageUrl, '/images/')) {
+            $imageUrl = asset('images/' . rawurlencode(basename($imageUrl)));
+        }
+    @endphp
+    <div class="nx-preview group relative">
+        @if(!empty($imageUrl))
+            <img src="{{ $imageUrl }}" alt="Tampilan katalog {{ $item['title'] }}" class="absolute inset-0 h-full w-full object-cover object-top" loading="lazy">
         @else
             <div class="nx-preview-window relative z-10 transition-transform duration-300 group-hover:scale-[1.025]">
                 <div class="nx-preview-toolbar">

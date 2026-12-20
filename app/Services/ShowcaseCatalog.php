@@ -24,7 +24,7 @@ class ShowcaseCatalog
 
     public static function defaults(): array
     {
-        return [
+        $defaults = [
             'service' => [
                 self::item('Jasa Pembuatan Website', 'Website & Landing Page', 'Website profesional yang cepat, responsif, dan siap membantu bisnis Anda ditemukan pelanggan.', 'Mulai Rp 250.000', ['Company profile', 'Landing page', 'Custom design template'], ['Laravel', 'Tailwind CSS']),
                 self::item('Jasa Pembuatan Sistem Informasi', 'Sistem Informasi', 'Sistem kerja terintegrasi untuk mengelola data, proses, dan laporan organisasi.', 'Konsultasi kebutuhan', ['Sistem manajemen internal', 'Dukungan proses hukum & operasional', 'Optimasi administrasi instansi'], ['Laravel', 'MySQL']),
@@ -63,6 +63,33 @@ class ShowcaseCatalog
             ],
             'testimonial' => [],
         ];
+
+        $imageMap = [
+            'jasa-pembuatan-website' => '/images/Jasa-pemWeb.jpeg',
+            'jasa-pembuatan-sistem-informasi' => '/images/SistemInfo.jpeg',
+            'jasa-pembuatan-aplikasi-web' => '/images/Pem-ApkWeb.jpeg',
+            'jasa-pembuatan-e-commerce' => '/images/pem-ecommerce.jpeg',
+            'jasa-maintenance-website' => '/images/Maintanance.jpeg',
+            'jasa-konsultasi-it' => '/images/Konsultasi TI.jpeg',
+            'company-profile' => '/images/company pt.jpeg',
+            'e-commerce' => '/images/E-commerc.jpeg',
+            'website-sekolah' => '/images/school.jpeg',
+            'website-klinik' => '/images/Klinik sehat.jpeg',
+            'website-travel' => '/images/web travel nusantara.jpeg',
+            'website-portfolio' => '/images/portofolio.jpeg',
+            'custom-website' => '/images/Nusantara.jpeg',
+            'landing-page' => '/images/Jasa-pemWeb.jpeg',
+            'sistem-informasi' => '/images/SistemInfo.jpeg',
+            'dashboard-admin' => '/images/next growth.jpeg',
+        ];
+
+        foreach ($defaults as $type => $items) {
+            foreach ($items as $index => $item) {
+                $defaults[$type][$index]['image_url'] = $imageMap[$item['slug']] ?? null;
+            }
+        }
+
+        return $defaults;
     }
 
     private static function websiteCatalog(): array
